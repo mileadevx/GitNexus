@@ -34,7 +34,7 @@ permissions:
 jobs:
   discover:
     name: Discover migrated languages
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     outputs:
       languages: ${{ steps.read.outputs.languages }}
@@ -64,7 +64,7 @@ jobs:
     name: ${{ matrix.lang.slug }} parity
     needs: discover
     if: needs.discover.outputs.has-any == 'true'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     strategy:
       # One language failing must not abort the others — we want the full
