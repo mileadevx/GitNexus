@@ -55,7 +55,7 @@ jobs:
     # require before merge.
     name: Validate PR title
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       pull-requests: read
@@ -94,7 +94,7 @@ jobs:
     # reads the PR metadata (title, body, labels) and calls the GitHub API.
     name: Apply conventional label
     if: github.event_name == 'pull_request_target'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       # `contents: read` is required — release-drafter's context.config() reads
